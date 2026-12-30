@@ -11,7 +11,7 @@ function Navbar({ user, onLogout }) {
   return (
     <nav className="navbar">
       <Link to="/" className="navbar-brand">
-        LiveStreamApp
+        Lumet
       </Link>
       <div className="nav-links">
         <Link to="/">Streams</Link>
@@ -20,7 +20,10 @@ function Navbar({ user, onLogout }) {
             <Link to="/start-stream">Go Live</Link>
             <Link to="/payments">Payments</Link>
             <span className="nav-user">Hi, {user.name}</span>
-            <button onClick={handleLogoutClick} className="btn btn-secondary btn-sm">
+            <button
+              onClick={handleLogoutClick}
+              className="btn btn-secondary btn-sm"
+            >
               Logout
             </button>
           </>
