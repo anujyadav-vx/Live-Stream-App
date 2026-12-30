@@ -10,7 +10,10 @@ const app = express();
 
 app.use(
   cors({
-    origin: process.env.CLIENT_URL || "http://localhost:5173",
+    origin: [
+      "https://livestream-app-seven.vercel.app/",
+      process.env.CLIENT_URL,
+    ],
     credentials: true,
   }),
 );
