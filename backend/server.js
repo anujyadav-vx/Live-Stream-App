@@ -52,8 +52,11 @@ app.use("/api/streams", streamRoutes);
 app.use("/api/payments", paymentRoutes);
 
 // Health check
-app.get("/", (req, res) => {
-  res.json({ message: "LiveStreamApp API is running" });
+app.get("/api/health", (req, res) => {
+  res.json({
+    success: true,
+    message: "API is healthy",
+  });
 });
 
 const PORT = process.env.PORT || 5000;
