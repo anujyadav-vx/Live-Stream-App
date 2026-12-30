@@ -12,16 +12,15 @@ app.use(
   cors({
     origin: process.env.CLIENT_URL || "http://localhost:5173",
     credentials: true,
-  })
+  }),
 );
 
 const { handleWebhook } = require("./controllers/paymentController");
 
-// webhook needs raw body for stripe signature check, so put it before express.json()
 app.post(
   "/api/payments/webhook",
   express.raw({ type: "application/json" }),
-  handleWebhook
+  handleWebhook,
 );
 
 app.use(express.json());
@@ -39,6 +38,6 @@ app.get("/", (req, res) => {
 });
 
 const PORT = process.env.PORT || 5000;
-app.listen(PORT, () => {
+app.listen(PORT, "0.0.0.0", () => {
   console.log("Server running on port " + PORT);
 });
